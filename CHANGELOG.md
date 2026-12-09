@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.3.0] - 2026-12-09
+
+### Nouveautés
+
+- **Invitation à laisser un avis sur WordPress.org** : nouvelle classe `ReviewNotice` (`includes/class-review-notice.php`). Après 10 imports réussis ayant réellement traité le flux (action `eimn_after_import`, donc hors 304 « non modifié » et hors échecs), un bandeau refermable s'affiche pour les utilisateurs `manage_options`, uniquement sur l'accueil de l'admin et la page du plugin. Cinq étoiles cliquables (survol interactif en CSS) ouvrent le formulaire d'avis WordPress.org avec la note pré-remplie (`?rate=N`). « Plus tard » et la croix repoussent le bandeau de 30 jours, 3 fois au plus ; « Déjà fait » ou un clic sur une étoile le ferment définitivement. Compteur dans l'option `eimn_successful_imports`, état par utilisateur dans la user meta `eimn_review_notice` ; les deux sont supprimés à la désinstallation.
+
+### Tests
+
+- **Nouveau** `ReviewNoticeIntegrationTest` (15 tests) : compteur (import traité, 304, échec), écrans, capacité, report, plafond de reports, « Déjà fait », état par utilisateur, URL d'avis et rendu.
+- **Validation manuelle** : `wp-env-test/review-notice-fixtures.sh` prépare l'instance wp-env avec un compte par état (voir `TESTS.md`).
+- **Matrice étendue à WordPress 7.2 finale** : branche 7.2 ajoutée à `wp-env-test/test-matrix.sh` et au job CI `resolve-wp-versions` (6.9, 7.0, 7.1 et 7.2 × PHP 8.3/8.4/8.5, soit 12 combinaisons). La résolution des tags accepte désormais les versions `X.Y` sans numéro de patch (le tag de WordPress 7.2.0 s'appelle `7.2`). `wp-phpunit/wp-phpunit` passé à `^7.2`.
+- **Dépendances de test** : `brain/monkey` 2.7.0 => 2.8.0 dans `wp-env-test/phpunit` (avec `antecedent/patchwork` 2.2.6, `mockery/mockery` 1.6.15, `hamcrest/hamcrest-php` 3.0.0). Matrice validée avec `@wordpress/env` 12.3.0 (Node.js ≥ 22.13 requis), la version que la CI installe.
+
+### Documentation
+
+- `readme.txt` : ajout de l'entrée de changelog 1.2.8, absente jusqu'ici.
+
+### Traductions
+
+- `languages/ethersys-importer-for-modelo-netty.pot` régénéré avec `wp i18n make-pot` (il ne contenait qu'une partie des chaînes).
+
 ## [1.2.10] - 2026-11-26
 
 ### Changements

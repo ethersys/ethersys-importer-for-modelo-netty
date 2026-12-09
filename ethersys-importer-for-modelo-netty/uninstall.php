@@ -46,6 +46,7 @@ function eimn_uninstall_cleanup(): void {
 		'eimn_schedule_unit',
 		'eimn_default_agent_id',
 		'eimn_import_lock',
+		'eimn_successful_imports',
 	];
 	foreach ( $options as $option ) {
 		delete_option( $option );
@@ -72,3 +73,7 @@ if ( is_multisite() ) {
 } else {
 	eimn_uninstall_cleanup();
 }
+
+// État du bandeau d'avis, par utilisateur. Les user meta sont communes à tout
+// le réseau en multisite : une seule suppression, hors de la boucle des sites.
+delete_metadata( 'user', 0, 'eimn_review_notice', '', true );

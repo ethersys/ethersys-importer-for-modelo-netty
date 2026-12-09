@@ -20,7 +20,7 @@ wp eimn import [--dry-run] [--no-delete] [--no-images]
 Suite de tests dans `tests/` (PHPUnit + fixtures). Environnement `wp-env-test/` pour tests intégration.
 
 **Versions testées** (matrice complète validée ✅):
-- WordPress: derniers patchs 6.9.x/7.0.x/7.1.x (résolus dynamiquement via tags GitHub par `test-matrix.sh` et par le job `resolve-wp-versions` de la CI, ex. 6.9.9/7.0.6/7.1.2) + dernière bêta/RC en cours si disponible (`test-matrix.sh` uniquement)
+- WordPress: derniers patchs 6.9.x/7.0.x/7.1.x/7.2.x (résolus dynamiquement via tags GitHub par `test-matrix.sh` et par le job `resolve-wp-versions` de la CI, ex. 6.9.12/7.0.9/7.1.5/7.2) + dernière bêta/RC en cours si disponible (`test-matrix.sh` uniquement)
 - PHP: 8.3, 8.4, 8.5 (dernier patch : `test-matrix.sh` re-télécharge les images `wordpress:phpX.Y` / `wordpress:cli-phpX.Y`, la CI part toujours d'images fraîches)
 - Tous les combos passent
 
@@ -29,14 +29,14 @@ Suite de tests dans `tests/` (PHPUnit + fixtures). Environnement `wp-env-test/` 
 # Unit tests (PHP 8.3, 8.4, 8.5)
 composer test
 
-# Integration tests matrice complète (dernier patch 6.9.x/7.0.x/7.1.x + bêta/RC en cours × PHP 8.3/8.4/8.5)
+# Integration tests matrice complète (dernier patch 6.9.x/7.0.x/7.1.x/7.2.x + bêta/RC en cours × PHP 8.3/8.4/8.5)
 # Lance 3 suites par combo : tests/Unit, wp-env-test/phpunit/Unit et wp-env-test/phpunit/Integration
 # Prérequis : composer install à la racine et dans wp-env-test/phpunit
 # Durée: ~15-20 min (~1-2 min par combo)
 cd wp-env-test && bash test-matrix.sh
 
 # Test une seule combinaison (tests d'intégration WordPress réels)
-cd wp-env-test && WP_ENV_CORE="WordPress/WordPress#7.1.2" WP_ENV_PHP_VERSION=8.3 wp-env start && \
+cd wp-env-test && WP_ENV_CORE="WordPress/WordPress#7.2" WP_ENV_PHP_VERSION=8.3 wp-env start && \
   wp-env run cli bash -c "php /var/www/html/wp-content/eimn-tests/vendor/bin/phpunit -c /var/www/html/wp-content/eimn-tests/phpunit.integration.xml" && wp-env stop
 ```
 
@@ -88,6 +88,10 @@ Toutes les anomalies passent par `Logger::log_error()` (table `eimn_import_logs`
 
 - `DpeIntegration` n’a d’effet **que si** `shortcode_exists( 'immowp_dpe_ges' )` (plugin tiers présent) **et** sur `is_singular( 'property' )`. Il rend le shortcode dans un `<div id="eimn-immowp-dpe-ges">` masqué, puis un script inline le déplace côté client dans `#property-detail-wrap` (ou `#property-energy-class-wrap` en fallback). Toute modification de l’emplacement front doit passer par ce JS.
 - `ThemeCompat` et `HouzezSearchI18n` filtrent `gettext` / `houzez_options` pour franciser les libellés. Ce sont des correctifs spécifiques au stack FR — désactivables en retirant l’appel dans `Plugin::init()`.
+
+### Bandeau d’avis WordPress.org
+
+`ReviewNotice` porte seul le bandeau : compteur `eimn_successful_imports` incrémenté sur `eimn_after_import` (donc hors 304 et échecs), affichage via `admin_notices` sur les écrans `ReviewNotice::SCREENS` (accueil + page du plugin) pour `manage_options` à partir de `THRESHOLD` (10), état par utilisateur dans la user meta `eimn_review_notice` (report 30 j, `MAX_SNOOZES` = 3, `done`). Choix via `admin-post.php?action=eimn_review_notice` (nonce), croix via `wp_ajax_eimn_review_notice_dismiss`. `Admin` et `Importer` n’en savent rien. Validation manuelle : `wp-env-test/review-notice-fixtures.sh` (voir `TESTS.md`).
 
 ### Persistance
 

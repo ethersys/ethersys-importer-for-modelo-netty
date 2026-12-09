@@ -1,7 +1,7 @@
 name: Tests
 
 # Matrice de compatibilité:
-# WordPress: dernier patch des branches 6.9, 7.0 et 7.1 (résolu via les tags
+# WordPress: dernier patch des branches 6.9, 7.0, 7.1 et 7.2 (résolu via les tags
 # GitHub WordPress/WordPress, comme wp-env-test/test-matrix.sh)
 # PHP: 8.3, 8.4, 8.5
 
@@ -51,8 +51,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAGS=$(gh api "repos/WordPress/WordPress/tags?per_page=100" --jq '.[].name')
-          VERSIONS=$(for BRANCH in 6.9 7.0 7.1; do
-            echo "$TAGS" | grep -E "^${BRANCH//./\\.}\.[0-9]+$" | sort -V | tail -1
+          VERSIONS=$(for BRANCH in 6.9 7.0 7.1 7.2; do
+            echo "$TAGS" | grep -E "^${BRANCH//./\\.}(\.[0-9]+)?$" | sort -V | tail -1
           done | jq -R . | jq -sc .)
           echo "versions=$VERSIONS" >> "$GITHUB_OUTPUT"
           echo "WordPress: $VERSIONS"

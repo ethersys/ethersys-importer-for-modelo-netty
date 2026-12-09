@@ -1,68 +1,280 @@
+# Copyright (C) 2026 Ethersys
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ethersys-importer-for-modelo-netty 1.0.0\n"
-"POT-Creation-Date: 2026-04-20 00:00+0000\n"
+"Project-Id-Version: Ethersys Importer For Modelo Netty 1.2.10\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ethersys-importer-for-modelo-netty\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-26T10:45:22+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: ethersys-importer-for-modelo-netty\n"
 
-msgid "Toutes les 6 heures (Netty Import)"
+#. Plugin Name of the plugin
+#: ethersys-importer-for-modelo-netty.php
+msgid "Ethersys Importer For Modelo Netty"
 msgstr ""
 
-msgid "Quotidien (Netty Import)"
+#. Plugin URI of the plugin
+#: ethersys-importer-for-modelo-netty.php
+msgid "https://github.com/ethersys/ethersys-importer-for-modelo-netty/"
 msgstr ""
 
-msgid "Import Netty"
+#. Description of the plugin
+#: ethersys-importer-for-modelo-netty.php
+msgid "Syncs Modelo/Netty XML feed to Houzez property listings in WordPress. Handles create, update, delete, gallery, logs and DPE/GES."
 msgstr ""
 
+#. Author of the plugin
+#: ethersys-importer-for-modelo-netty.php
+msgid "Ethersys"
+msgstr ""
+
+#. Author URI of the plugin
+#: ethersys-importer-for-modelo-netty.php
+msgid "https://www.ethersys.fr"
+msgstr ""
+
+#: includes/class-admin.php:37
+#: includes/class-admin.php:38
+#: includes/class-admin.php:250
+msgid "Import Immo"
+msgstr ""
+
+#: includes/class-admin.php:48
+#: includes/class-admin.php:128
+#: includes/class-admin.php:177
+#: includes/class-admin.php:238
+#: includes/class-review-notice.php:215
 msgid "Accès refusé."
 msgstr ""
 
-msgid "Import lancé."
+#: includes/class-admin.php:65
+msgid "URL du flux non configurée."
 msgstr ""
 
+#: includes/class-admin.php:87
+msgid "Corps de réponse vide."
+msgstr ""
+
+#: includes/class-admin.php:255
+msgid "Import terminé. Voir le dernier run ci-dessous pour le détail."
+msgstr ""
+
+#: includes/class-admin.php:257
 msgid "Import en erreur. Consultez les logs."
 msgstr ""
 
+#: includes/class-admin.php:259
 msgid "Un import est déjà en cours."
 msgstr ""
 
+#: includes/class-admin.php:261
+msgid "Réglages enregistrés."
+msgstr ""
+
+#: includes/class-admin.php:264
+msgid "ID d’agent introuvable (ni agent Houzez, ni utilisateur) : valeur réinitialisée à 0 (auteur du bien)."
+msgstr ""
+
+#. translators: %d: number of properties detected in the feed
+#: includes/class-admin.php:271
+#, php-format
+msgid "Connexion OK — %d biens détectés dans le flux."
+msgstr ""
+
+#: includes/class-admin.php:277
+msgid "Erreur de connexion : "
+msgstr ""
+
+#: includes/class-admin.php:291
+msgid "Sans URL de flux valide, l’import manuel et l’import automatique ne pourront pas récupérer les données."
+msgstr ""
+
+#: includes/class-admin.php:297
 msgid "Lancer l’import maintenant"
 msgstr ""
 
+#: includes/class-admin.php:308
 msgid "Détail du run"
 msgstr ""
 
+#: includes/class-admin.php:338
 msgid "Logs (200 derniers)"
 msgstr ""
 
+#: includes/class-admin.php:340
 msgid "Niveau"
 msgstr ""
 
+#: includes/class-admin.php:340
 msgid "Action"
 msgstr ""
 
+#: includes/class-admin.php:340
 msgid "Référence"
 msgstr ""
 
+#: includes/class-admin.php:340
 msgid "Message"
 msgstr ""
 
-msgid "Derniers runs"
+#: includes/class-admin.php:358
+msgid "Derniers runs (20 plus récents)"
 msgstr ""
 
+#: includes/class-admin.php:360
 msgid "Statut"
 msgstr ""
 
+#: includes/class-admin.php:360
 msgid "Début"
 msgstr ""
 
+#: includes/class-admin.php:360
 msgid "Fin"
 msgstr ""
 
+#: includes/class-admin.php:360
 msgid "Source"
 msgstr ""
 
+#: includes/class-admin.php:360
 msgid "Compteurs"
 msgstr ""
 
+#: includes/class-admin.php:382
+msgid "Réglages"
+msgstr ""
+
+#: includes/class-admin.php:387
+msgid "URL du flux XML Netty"
+msgstr ""
+
+#: includes/class-admin.php:389
+msgid "Fournie par votre espace Netty (aucune URL secrète ne doit figurer dans le code du plugin). HTTPS recommandé."
+msgstr ""
+
+#: includes/class-admin.php:393
+msgid "Tester la connexion au flux"
+msgstr ""
+
+#: includes/class-admin.php:394
+msgid "Enregistre les réglages puis vérifie l’URL ci-dessus."
+msgstr ""
+
+#: includes/class-admin.php:397
+msgid "Fréquence d’import automatique (WP-Cron)"
+msgstr ""
+
+#: includes/class-admin.php:399
+msgid "Nombre"
+msgstr ""
+
+#: includes/class-admin.php:401
+msgid "Unité"
+msgstr ""
+
+#: includes/class-admin.php:403
+msgid "minute(s)"
+msgstr ""
+
+#: includes/class-admin.php:404
+msgid "heure(s)"
+msgstr ""
+
+#: includes/class-admin.php:405
+msgid "jour(s)"
+msgstr ""
+
+#: includes/class-admin.php:408
+msgid "L’import planifié n’est actif que si l’URL du flux est renseignée. Intervalle maximal : 30 jours. Sur un site peu visité, prévoir un vrai cron système qui appelle wp-cron.php."
+msgstr ""
+
+#. translators: %s: date/heure locale WordPress
+#: includes/class-admin.php:413
+#, php-format
+msgid "Prochain import automatique prévu vers : %s"
+msgstr ""
+
+#: includes/class-admin.php:415
+msgid "Aucun import automatique planifié pour l’instant (enregistrez les réglages pour replanifier)."
+msgstr ""
+
+#: includes/class-admin.php:420
+msgid "ID de l’agent Houzez (unique)"
+msgstr ""
+
+#: includes/class-admin.php:422
+msgid "Si renseigné, tous les biens importés utiliseront cet agent (formulaire de contact). Laissez 0 pour utiliser l’auteur du bien."
+msgstr ""
+
+#: includes/class-admin.php:423
+msgid "Enregistrer"
+msgstr ""
+
+#. translators: %s: interval in seconds (debug / cron list)
+#: includes/class-cron.php:43
+#, php-format
+msgid "Import Immo (intervalle : %d s)"
+msgstr ""
+
+#: includes/class-cron.php:49
+msgid "Quotidien (nettoyage des logs Netty)"
+msgstr ""
+
+#: includes/class-importer.php:77
+msgid "URL du flux XML non configurée (réglages du plugin)."
+msgstr ""
+
+#: includes/class-importer.php:79
+msgid "URL du flux non configurée"
+msgstr ""
+
+#: includes/class-importer.php:95
+msgid "Import déjà en cours (verrou actif)."
+msgstr ""
+
+#: includes/class-importer.php:96
+msgid "Import déjà en cours"
+msgstr ""
+
+#: includes/class-importer.php:302
+msgid "URL du flux invalide ou vide."
+msgstr ""
+
+#: includes/class-review-notice.php:138
+msgid "Ethersys Importer for Modelo Netty"
+msgstr ""
+
+#. translators: 1: plugin name (HTML), 2: number of successful imports.
+#: includes/class-review-notice.php:144
+#, php-format
+msgid "%1$s a déjà réalisé %2$s import de votre flux. S’il vous fait gagner du temps, un avis sur WordPress.org nous aiderait beaucoup."
+msgid_plural "%1$s a déjà réalisé %2$s imports de votre flux. S’il vous fait gagner du temps, un avis sur WordPress.org nous aiderait beaucoup."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-review-notice.php:151
+msgid "Laisser un avis sur WordPress.org"
+msgstr ""
+
+#. translators: %d: rating, from 1 to 5 stars.
+#: includes/class-review-notice.php:155
+#, php-format
+msgid "Noter %d étoile sur 5 sur WordPress.org"
+msgid_plural "Noter %d étoiles sur 5 sur WordPress.org"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-review-notice.php:162
+msgid "Plus tard"
+msgstr ""
+
+#: includes/class-review-notice.php:164
+msgid "Déjà fait"
+msgstr ""

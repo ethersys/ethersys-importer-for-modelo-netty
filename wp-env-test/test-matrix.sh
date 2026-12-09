@@ -19,8 +19,8 @@ REPO_ROOT="$( cd "$SCRIPT_DIR/.." && pwd )"
 # les patchs sortent régulièrement et la matrice doit rester à jour sans
 # édition manuelle. Fallback sur une valeur connue si l'API échoue
 # (réseau, jq absent, rate-limit GitHub non-authentifié).
-MINOR_BRANCHES=("6.9" "7.0" "7.1")
-FALLBACK_PATCH=("6.9.9" "7.0.6" "7.1.2")
+MINOR_BRANCHES=("6.9" "7.0" "7.1" "7.2")
+FALLBACK_PATCH=("6.9.12" "7.0.9" "7.1.5" "7.2")
 
 WP_VERSIONS=()
 WP_LABELS=()
@@ -34,7 +34,7 @@ for i in "${!MINOR_BRANCHES[@]}"; do
   LATEST=""
   if [ -n "$GH_TAGS" ]; then
     LATEST=$(echo "$GH_TAGS" | jq -r '.[].name' 2>/dev/null \
-      | grep -E "^${BRANCH//./\\.}\.[0-9]+$" \
+      | grep -E "^${BRANCH//./\\.}(\.[0-9]+)?$" \
       | sort -V | tail -1)
   fi
   if [ -z "$LATEST" ]; then

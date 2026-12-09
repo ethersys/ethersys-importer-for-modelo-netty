@@ -46,11 +46,17 @@ The detailed DPE/GES block requires a plugin providing the `[immowp_dpe_ges]` sh
 
 == Changelog ==
 
+= 1.3.0 =
+Ajout d'un bandeau refermable invitant les administrateurs à laisser un avis sur WordPress.org, affiché après 10 imports réussis, uniquement sur l'accueil de l'admin et la page du plugin.
+
 = 1.2.10 =
 Compatibilité WordPress 7.2. Correction : sous WordPress 7.2, les biens dont la description contient un saut de ligne n'étaient plus détectés comme inchangés et étaient réécrits à chaque import.
 
 = 1.2.9 =
 Version minimale de WordPress passée à 6.9. Compatibilité validée sur WordPress 6.9, 7.0 et 7.1 (dernier patch de chaque branche) avec PHP 8.3, 8.4 et 8.5.
+
+= 1.2.8 =
+Compatibilité WordPress 7.1, validée sur WordPress 7.1-RC3 avec PHP 8.3, 8.4 et 8.5.
 
 = 1.2.7 =
 Le déploiement SVN WordPress.org ne purge plus les anciens tags (rollback cassé) ; le champ Stable tag est désormais synchronisé automatiquement avec la version déployée.

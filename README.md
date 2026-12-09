@@ -8,7 +8,7 @@
 [![Issues](https://img.shields.io/github/issues/ethersys/ethersys-importer-for-modelo-netty?style=flat-square&color=44cc11)](https://github.com/ethersys/ethersys-importer-for-modelo-netty/issues)
 
 Dépôt officiel : [github.com/ethersys/ethersys-importer-for-modelo-netty](https://github.com/ethersys/ethersys-importer-for-modelo-netty)
-Version : 1.2.10
+Version : 1.3.0
 
 WordPress Plugin Directory : [https://fr.wordpress.org/plugins/ethersys-importer-for-modelo-netty/](https://fr.wordpress.org/plugins/ethersys-importer-for-modelo-netty/)
 
@@ -77,6 +77,7 @@ En complément, le plugin applique des **correctifs d’interface français** ci
 - **Logs** : historique des exécutions et messages détaillés dans l’admin (**Import Netty**).
 - **Planification** : import récurrent via **WP-Cron** (sous réserve de trafic ou cron système).
 - **WP-CLI** : commande `wp eimn import` pour lancer l’import hors navigateur.
+- **Invitation à laisser un avis** : après 10 imports réussis (flux réellement traité), un bandeau refermable propose aux administrateurs de noter le plugin sur WordPress.org, uniquement sur l’accueil de l’admin et la page du plugin. « Plus tard » le repousse de 30 jours (3 fois au plus), « Déjà fait » ou un clic sur une étoile le ferme définitivement. Le compteur est stocké dans l’option `eimn_successful_imports`, l’état de chaque utilisateur dans la user meta `eimn_review_notice`.
 
 ## Options disponibles (back-office et base de données)
 

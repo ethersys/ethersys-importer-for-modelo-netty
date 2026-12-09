@@ -32,6 +32,7 @@ final class Plugin {
 		require_once EIMN_PATH . 'includes/class-importer.php';
 		require_once EIMN_PATH . 'includes/class-cron.php';
 		require_once EIMN_PATH . 'includes/class-admin.php';
+		require_once EIMN_PATH . 'includes/class-review-notice.php';
 		require_once EIMN_PATH . 'includes/class-cli.php';
 		require_once EIMN_PATH . 'includes/class-dpe-integration.php';
 		require_once EIMN_PATH . 'includes/class-theme-compat.php';
@@ -39,6 +40,7 @@ final class Plugin {
 
 		Cron::init();
 		Admin::init();
+		ReviewNotice::init();
 		Cli::init();
 		DpeIntegration::init();
 
